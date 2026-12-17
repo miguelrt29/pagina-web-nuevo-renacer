@@ -1,0 +1,18 @@
+<div #escenario class="explosion">
+  <canvas #canvasRef class="explosion__lienzo" role="img" [attr.aria-label]="descripcion"></canvas>
+
+  @if (estado() === 'listo') {
+    <p class="explosion__pista" [class.explosion__pista--oculta]="yaGiro()" aria-hidden="true">
+      <svg class="explosion__pista-icono" viewBox="0 0 24 24" focusable="false">
+        <ellipse cx="12" cy="12" rx="9.5" ry="4" />
+        <path d="M17.5 5.6 21.2 8.4 17 9.6" />
+        <circle cx="12" cy="12" r="1.6" />
+      </svg>
+      Arrastra para girar
+    </p>
+  }
+
+  @if (estado() === 'sin-webgl') {
+    <p class="explosion__aviso">Tu navegador no puede mostrar el colchón en 3D.</p>
+  }
+</div>

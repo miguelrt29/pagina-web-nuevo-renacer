@@ -1,0 +1,4 @@
+# Permite el acceso a todos los rastreadores, incluidos los de buscadores con IA.
+# Al tener dominio, añadir: Sitemap: https://DOMINIO/sitemap.xml
+User-agent: *
+Allow: /

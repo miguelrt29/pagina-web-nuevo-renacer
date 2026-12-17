@@ -1,0 +1,152 @@
+@use '../../estilos/pajaros';
+
+@include pajaros.acentos('pajaro');
+
+// Verde pasto del Quindío (tomado de la foto de la banda). Arriba continúa la foto; abajo se funde con el azul de Contacto.
+.pajaros {
+  --linea: rgb(220 235 190 / 0.22);
+  --bruma: #d2e0c0;
+
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(5rem, 10vw, 8rem);
+  background:
+    // Abajo se disuelve en el azul de la página (el mismo de Contacto), con curva suave y sin escalón.
+
+    linear-gradient(
+      0deg,
+      var(--noche) 0,
+      rgb(14 27 61 / 0.95) 1.5rem,
+      rgb(14 27 61 / 0.85) 3rem,
+      rgb(14 27 61 / 0.68) 5rem,
+      rgb(14 27 61 / 0.48) 7rem,
+      rgb(14 27 61 / 0.3) 9rem,
+      rgb(14 27 61 / 0.15) 11rem,
+      rgb(14 27 61 / 0.05) 13rem,
+      transparent 15rem
+    ),
+    radial-gradient(ellipse 45% 30% at 85% 30%, rgb(214 222 140 / 0.16), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 10% 60%, rgb(120 150 60 / 0.18), transparent 70%),
+    linear-gradient(180deg, var(--selva) 0%, #39431c 35%, #333e1a 65%, #1e2811 100%);
+}
+
+// Cada nombre lleva el color dominante de su pájaro, sacado de la foto: fuerte y saturado.
+// El azul del colibrí se aviva un poco porque el original casi no se ve sobre el verde.
+.pajaro--pechirrojo {
+  --acento: #ff3b1f;
+}
+
+.pajaro--barranquero {
+  --acento: #0aa7b8;
+}
+
+.pajaro--colibri {
+  --acento: #3d8bff;
+}
+
+.pajaro--toche {
+  --acento: #efb906;
+}
+
+// Destellos suaves, como sol colándose entre el follaje.
+.pajaros::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 22%, rgb(230 240 170 / 0.1) 0 3px, transparent 60px),
+    radial-gradient(circle at 92% 30%, rgb(230 240 170 / 0.08) 0 2px, transparent 90px),
+    radial-gradient(circle at 15% 40%, rgb(200 235 170 / 0.07) 0 2px, transparent 80px),
+    radial-gradient(circle at 60% 70%, rgb(200 235 170 / 0.06) 0 2px, transparent 110px);
+  opacity: 0.9;
+}
+
+.pajaros__titulo {
+  max-width: 22ch;
+  margin-bottom: 1rem;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.1;
+}
+
+.pajaros__entrada {
+  max-width: 36rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  color: var(--bruma);
+}
+
+.pajaros__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Filas editoriales: foto del pájaro, nombre grande con su nota debajo y la firmeza a la derecha.
+.pajaro {
+  display: grid;
+  grid-template-columns: clamp(7rem, 16vw, 13rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+  border-top: 1px solid var(--linea);
+
+  &:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+// Pájaro recortado, sin fondo: se ve completo dentro de su caja, apoyado abajo.
+.pajaro__foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 1.25rem 1.5rem rgb(0 0 0 / 0.45));
+
+  @media (max-width: 767.98px) {
+    grid-row: span 2;
+  }
+}
+
+.pajaro__textos {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pajaro__nombre {
+  margin: 0;
+  font-size: clamp(2.25rem, 7vw, 6rem);
+  line-height: 1;
+  color: var(--acento);
+  overflow-wrap: anywhere;
+  // Sombra oscura y difusa: separa el color del verde sin apagarlo.
+  text-shadow:
+    0 2px 6px rgb(10 16 4 / 0.45),
+    0 6px 28px rgb(10 16 4 / 0.5);
+}
+
+.pajaro__nota {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.pajaro__modelo {
+  margin: 0;
+  color: var(--bruma);
+  white-space: nowrap;
+
+  @media (max-width: 767.98px) {
+    grid-column: 2;
+    align-self: start;
+  }
+}

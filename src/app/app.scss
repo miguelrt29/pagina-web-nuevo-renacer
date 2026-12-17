@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+// Enlace para saltar la navegación con teclado: visible solo al recibir foco.
+.saltar {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--oro);
+  color: var(--medianoche);
+  font-weight: 600;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}

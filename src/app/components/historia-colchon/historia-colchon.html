@@ -1,0 +1,29 @@
+<section #seccion id="colchones" class="historia" aria-labelledby="historia-titulo">
+  <div class="historia__escenario">
+    <div class="historia__textos">
+      <h2
+        id="historia-titulo"
+        class="historia__titulo"
+        [class.historia__titulo--visible]="paso() === -1"
+      >
+        Así es un colchón por dentro
+      </h2>
+
+      <ol class="historia__capas">
+        @for (capa of capas; track capa.nombre; let i = $index, total = $count) {
+          <li
+            class="historia__capa"
+            [class.historia__capa--activa]="paso() === i"
+            [attr.aria-current]="paso() === i ? 'step' : null"
+          >
+            <span class="historia__numero">Capa {{ i + 1 }} de {{ total }}</span>
+            <span class="historia__capa-nombre">{{ capa.nombre }}</span>
+            <span class="historia__capa-descripcion">{{ capa.descripcion }}</span>
+          </li>
+        }
+      </ol>
+    </div>
+
+    <app-visor-explosionado class="historia__visor" />
+  </div>
+</section>

@@ -1,0 +1,110 @@
+<!-- 1. Cielo de amanecer con el sol saliendo detrás de la cordillera. -->
+<div #capa class="paisaje__capa" [attr.data-profundidad]="profundidad.cielo">
+  <svg class="paisaje__svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient [attr.id]="id + '-cielo'" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="paisaje__parada paisaje__parada--noche" />
+        <stop offset="0.45" class="paisaje__parada paisaje__parada--medio" />
+        <stop offset="0.68" class="paisaje__parada paisaje__parada--malva" />
+        <stop offset="0.84" class="paisaje__parada paisaje__parada--aurora" />
+        <stop offset="1" class="paisaje__parada paisaje__parada--oro" />
+      </linearGradient>
+      <radialGradient [attr.id]="id + '-resplandor'">
+        <stop offset="0" class="paisaje__parada paisaje__parada--oro" stop-opacity="0.75" />
+        <stop offset="1" class="paisaje__parada paisaje__parada--oro" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <rect x="-200" y="-1200" width="1840" height="2400" [attr.fill]="'url(#' + id + '-cielo)'" />
+    <circle cx="1010" cy="480" r="300" [attr.fill]="'url(#' + id + '-resplandor)'" />
+    <circle class="paisaje__sol" cx="1010" cy="482" r="56" />
+    <g class="paisaje__estrellas">
+      <circle cx="120" cy="90" r="1.4" />
+      <circle cx="380" cy="150" r="1" />
+      <circle cx="640" cy="70" r="1.6" />
+      <circle cx="880" cy="130" r="1" />
+      <circle cx="1180" cy="60" r="1.3" />
+      <circle cx="1360" cy="170" r="1" />
+    </g>
+  </svg>
+</div>
+
+<!-- 2. Cordillera Central a lo lejos, con un nevado. -->
+<div #capa class="paisaje__capa" [attr.data-profundidad]="profundidad.lejana">
+  <svg class="paisaje__svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <path
+      class="paisaje__lejana"
+      d="M-200 560 L80 528 L170 546 L260 498 L340 518 L430 470 L520 504 L610 480 L700 514 L790 466 L880 498 L960 452 L1050 490 L1140 470 L1230 504 L1320 478 L1640 500 L1640 1700 L-200 1700 Z"
+    />
+    <path class="paisaje__nieve" d="M938 465 L960 452 L984 466 L971 470 L960 463 L949 471 Z" />
+  </svg>
+</div>
+
+<!-- 3. Montañas medias. -->
+<div #capa class="paisaje__capa" [attr.data-profundidad]="profundidad.media">
+  <svg class="paisaje__svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <path
+      class="paisaje__media"
+      d="M-200 660 Q-40 600 120 632 Q240 656 360 612 Q480 572 620 626 Q740 668 880 618 Q1010 574 1130 628 Q1260 676 1400 616 Q1520 570 1640 612 L1640 1700 L-200 1700 Z"
+    />
+  </svg>
+</div>
+
+<!-- 4. Niebla que sube por el valle. -->
+<div #capa class="paisaje__capa" [attr.data-profundidad]="profundidad.niebla">
+  <svg class="paisaje__svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <filter [attr.id]="id + '-difuso'" x="-30%" y="-200%" width="160%" height="500%">
+        <feGaussianBlur stdDeviation="22" />
+      </filter>
+    </defs>
+    <g class="paisaje__niebla" [attr.filter]="'url(#' + id + '-difuso)'">
+      <ellipse cx="280" cy="690" rx="440" ry="40" />
+      <ellipse cx="930" cy="712" rx="540" ry="46" />
+      <ellipse cx="1330" cy="676" rx="320" ry="32" />
+    </g>
+  </svg>
+</div>
+
+<!-- 5. Valle con palmas de cera, el árbol nacional de Colombia. -->
+<div #capa class="paisaje__capa" [attr.data-profundidad]="profundidad.palmas">
+  <svg class="paisaje__svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <symbol [attr.id]="id + '-palma'" overflow="visible">
+        <path class="paisaje__tronco" d="M-3.2 0 L-1.8 -380 L1.8 -380 L3.2 0 Z" />
+        <g class="paisaje__hojas">
+          <path d="M0 -380 Q-34 -398 -64 -370" />
+          <path d="M0 -380 Q-22 -410 -46 -404" />
+          <path d="M0 -380 Q-4 -420 -14 -428" />
+          <path d="M0 -380 Q10 -420 22 -426" />
+          <path d="M0 -380 Q26 -408 50 -400" />
+          <path d="M0 -380 Q36 -394 66 -366" />
+        </g>
+      </symbol>
+    </defs>
+    <path
+      class="paisaje__valle"
+      d="M-200 768 Q160 736 520 756 Q880 776 1160 746 Q1400 722 1640 744 L1640 1700 L-200 1700 Z"
+    />
+    @for (palma of palmas; track palma.x) {
+      <use
+        [attr.href]="'#' + id + '-palma'"
+        [attr.transform]="'translate(' + palma.x + ' ' + palma.base + ') scale(' + palma.escala + ')'"
+      />
+    }
+  </svg>
+</div>
+
+<!-- 6. Lomas de cafetal en primer plano. -->
+<div #capa class="paisaje__capa" [attr.data-profundidad]="profundidad.cafetal">
+  <svg class="paisaje__svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <path
+      class="paisaje__lomas"
+      d="M-200 826 Q120 774 520 804 Q800 826 1040 792 Q1300 760 1640 786 L1640 1700 L-200 1700 Z"
+    />
+    <g class="paisaje__matas">
+      @for (mata of matas; track $index) {
+        <circle [attr.cx]="mata.x" [attr.cy]="mata.y" [attr.r]="mata.r" />
+      }
+    </g>
+  </svg>
+</div>

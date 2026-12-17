@@ -1,0 +1,79 @@
+<div class="posados">
+  @for (id of pajaros(); track id) {
+    <div class="posado posado--{{ id }}" [attr.data-estado]="estados()[id]" (click)="espantar(id)">
+      <svg class="posado__svg" viewBox="0 0 60 44" focusable="false">
+        @switch (id) {
+          @case ('pechirrojo') {
+            <path class="posado__cola" d="M34 28 L47 33 L45 36.5 L33 32 Z" />
+            <line class="posado__pata" x1="25" y1="36" x2="25" y2="44" />
+            <line class="posado__pata" x1="30" y1="36" x2="30" y2="44" />
+            <ellipse class="posado__cuerpo" cx="28" cy="29" rx="10" ry="8" />
+            <ellipse class="posado__pecho" cx="23" cy="31" rx="6.5" ry="5.5" />
+            <path class="posado__ala" d="M24 25 Q32 21 39 28 Q33 33 25 31 Z" />
+            <g class="posado__cabeza">
+              <circle class="posado__craneo" cx="19" cy="20" r="6" />
+              <circle class="posado__ojo" cx="17" cy="19" r="1.1" />
+              <polygon class="posado__pico" points="13.5,19.5 9,20.8 13.5,22" />
+            </g>
+          }
+          @case ('barranquero') {
+            <!-- La cola larga con raqueta cuelga bajo la rama y oscila como un péndulo. -->
+            <g class="posado__cola">
+              <line class="posado__cola-vara" x1="34" y1="30" x2="49" y2="49" />
+              <ellipse
+                class="posado__cola-raqueta"
+                cx="50"
+                cy="51"
+                rx="2.6"
+                ry="3.6"
+                transform="rotate(-38 50 51)"
+              />
+            </g>
+            <line class="posado__pata" x1="25" y1="36" x2="25" y2="44" />
+            <line class="posado__pata" x1="30" y1="36" x2="30" y2="44" />
+            <ellipse class="posado__cuerpo" cx="28" cy="29" rx="10.5" ry="8" />
+            <ellipse class="posado__pecho" cx="23" cy="31" rx="6.5" ry="5.5" />
+            <path class="posado__ala" d="M24 25 Q32 21 40 28 Q33 33 25 31 Z" />
+            <g class="posado__cabeza">
+              <circle class="posado__craneo" cx="19" cy="20" r="6.2" />
+              <path class="posado__corona" d="M13.6 17.4 Q19 12 24.6 17.6 Q19 15 13.6 17.4 Z" />
+              <path class="posado__antifaz" d="M12.8 18.4 L21.5 19 L21.5 21.2 L12.8 20.6 Z" />
+              <circle class="posado__ojo posado__ojo--claro" cx="17" cy="19.8" r="0.9" />
+              <polygon class="posado__pico" points="13.5,20 8.5,21.4 13.5,22.6" />
+            </g>
+          }
+          @case ('colibri') {
+            <path class="posado__cola" d="M35 31 L44 35 L41.5 36 L44 38.5 L34 34.5 Z" />
+            <line class="posado__pata" x1="27" y1="36" x2="27" y2="44" />
+            <ellipse class="posado__cuerpo" cx="29" cy="30" rx="8.5" ry="6.5" />
+            <ellipse class="posado__pecho" cx="25" cy="32" rx="5" ry="4.5" />
+            <path class="posado__ala" d="M26 26 Q36 15 46 16 Q37 26 27 30 Z" />
+            <g class="posado__cabeza">
+              <circle class="posado__craneo" cx="20.5" cy="22" r="5" />
+              <circle class="posado__ojo" cx="19" cy="21.2" r="1" />
+              <polygon class="posado__pico" points="16,21.6 3,21.4 16,23" />
+            </g>
+          }
+          @case ('toche') {
+            <path class="posado__cola" d="M34 28 L48 34 L46 37.5 L33 32 Z" />
+            <line class="posado__pata" x1="25" y1="36" x2="25" y2="44" />
+            <line class="posado__pata" x1="30" y1="36" x2="30" y2="44" />
+            <ellipse class="posado__cuerpo" cx="28" cy="29" rx="10" ry="8" />
+            <ellipse class="posado__pecho" cx="23" cy="31" rx="6.5" ry="5.5" />
+            <path class="posado__ala" d="M24 25 Q32 21 39 28 Q33 33 25 31 Z" />
+            <path class="posado__franja" d="M27 27.5 Q32 26 36 28.5" />
+            <g class="posado__cabeza">
+              <circle class="posado__craneo" cx="19" cy="20" r="6" />
+              <path
+                class="posado__babero"
+                d="M13.4 20 Q17 27 24.5 29.5 L21 31 Q14.8 27.5 13 22 Z"
+              />
+              <circle class="posado__ojo" cx="17" cy="19" r="1.1" />
+              <polygon class="posado__pico" points="13.5,19.3 8.5,20.8 13.5,22.2" />
+            </g>
+          }
+        }
+      </svg>
+    </div>
+  }
+</div>

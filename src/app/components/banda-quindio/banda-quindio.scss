@@ -1,0 +1,62 @@
+// Franja a todo el ancho entre la ficha y los pájaros.
+.banda {
+  position: relative;
+  min-height: max(85svh, 32rem);
+  overflow: hidden;
+  background: var(--selva);
+}
+
+// Más alta que la franja para que el parallax nunca deje huecos arriba o abajo.
+.banda__fondo {
+  position: absolute;
+  inset: -12% 0;
+}
+
+.banda__foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  // El sol y las palmas quedan a la vista también en celular.
+  object-position: 60% 50%;
+}
+
+// Velo azul noche arriba a la izquierda (donde va el texto) y fundido con el azul de la ficha arriba.
+// Abajo la foto se disuelve en el verde de los pájaros con una curva suave (muchas paradas): sin franja
+// sólida ni línea donde empieza el degradado. Va en el velo, que no se mueve con el parallax.
+.banda__velo {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 70% at 0% 10%, rgb(8 17 48 / 0.7), transparent 70%),
+    linear-gradient(180deg, var(--noche) 0%, transparent 16%),
+    linear-gradient(
+      0deg,
+      var(--selva) 0%,
+      rgb(47 58 24 / 0.97) 6%,
+      rgb(47 58 24 / 0.9) 12%,
+      rgb(47 58 24 / 0.78) 18%,
+      rgb(47 58 24 / 0.62) 24%,
+      rgb(47 58 24 / 0.45) 30%,
+      rgb(47 58 24 / 0.28) 36%,
+      rgb(47 58 24 / 0.14) 42%,
+      rgb(47 58 24 / 0.05) 48%,
+      transparent 54%
+    );
+  pointer-events: none;
+}
+
+.banda__contenido {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(4rem, 12vh, 8rem);
+}
+
+.banda__titulo {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
+  color: var(--luna);
+  text-shadow: 0 2px 24px rgb(8 17 48 / 0.55);
+}

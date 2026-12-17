@@ -1,0 +1,98 @@
+// Ilustración del Quindío al amanecer, en capas apiladas para el parallax.
+:host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--noche);
+  pointer-events: none;
+}
+
+// Cada capa es un elemento HTML para que su `transform` se componga en la GPU.
+// Los trazos se salen del viewBox (cielo hacia arriba, montañas hacia abajo), así que
+// al desplazarse no quedan huecos.
+.paisaje__capa {
+  position: absolute;
+  inset: 0;
+}
+
+.paisaje__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+// La banda intermedia usa el mismo paisaje espejado, para que no se vea repetido.
+:host(.paisaje--banda) .paisaje__svg {
+  transform: scaleX(-1);
+}
+
+.paisaje__parada--noche {
+  stop-color: var(--noche);
+}
+
+.paisaje__parada--medio {
+  stop-color: var(--cielo-medio);
+}
+
+.paisaje__parada--malva {
+  stop-color: var(--cielo-malva);
+}
+
+.paisaje__parada--aurora {
+  stop-color: var(--aurora);
+}
+
+.paisaje__parada--oro {
+  stop-color: var(--oro-claro);
+}
+
+.paisaje__sol {
+  fill: var(--oro-claro);
+}
+
+.paisaje__estrellas {
+  fill: var(--luna);
+  opacity: 0.45;
+}
+
+.paisaje__lejana {
+  fill: var(--montana-lejos);
+}
+
+.paisaje__nieve {
+  fill: var(--niebla);
+  opacity: 0.75;
+}
+
+.paisaje__media {
+  fill: var(--montana-media);
+}
+
+.paisaje__niebla {
+  fill: var(--niebla);
+  opacity: 0.32;
+}
+
+.paisaje__valle {
+  fill: var(--valle);
+}
+
+.paisaje__tronco {
+  fill: var(--palma);
+}
+
+.paisaje__hojas {
+  fill: none;
+  stroke: var(--palma);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.paisaje__lomas {
+  fill: var(--cafetal);
+}
+
+.paisaje__matas {
+  fill: var(--cafetal-hoja);
+}

@@ -1,0 +1,128 @@
+// Sección alta: mientras se recorre, el escenario queda fijo y el scroll cuenta la historia.
+.historia {
+  position: relative;
+  height: 300vh;
+  background: var(--noche);
+
+  @media (max-width: 767.98px) {
+    height: 220vh;
+  }
+}
+
+.historia__escenario {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100svh;
+  padding: 5.5rem clamp(1rem, 4vw, 3rem) 1.5rem;
+  overflow: hidden;
+}
+
+// El visor ocupa todo el escenario; los textos van encima, a la izquierda.
+.historia__visor {
+  grid-area: 1 / 1;
+}
+
+.historia__textos {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: center;
+  width: min(42rem, 48%);
+  min-height: 18rem;
+  pointer-events: none;
+}
+
+.historia__titulo,
+.historia__capa {
+  position: absolute;
+  inset: 0 auto auto 0;
+  opacity: 0;
+  transform: translateY(12px);
+  // Salida más rápida que la entrada.
+  transition:
+    opacity 150ms ease,
+    transform 150ms var(--ease-out);
+}
+
+.historia__titulo--visible,
+.historia__capa--activa {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 250ms var(--ease-out),
+    transform 250ms var(--ease-out);
+}
+
+.historia__titulo {
+  max-width: 9ch;
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
+  color: var(--luna);
+}
+
+.historia__capas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historia__capa {
+  display: grid;
+  gap: 1rem;
+}
+
+.historia__numero {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--bruma);
+}
+
+.historia__capa-nombre {
+  font-family: 'Gloock', Georgia, serif;
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--oro-claro);
+  text-wrap: balance;
+}
+
+.historia__capa-descripcion {
+  max-width: 28ch;
+  font-size: 1.1875rem;
+  color: var(--luna);
+}
+
+// En celular: textos arriba y colchón debajo.
+@media (max-width: 767.98px) {
+  .historia__escenario {
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: 5rem;
+  }
+
+  .historia__textos {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-height: 11rem;
+  }
+
+  .historia__visor {
+    grid-area: 2 / 1;
+  }
+
+  .historia__capa-descripcion {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .historia__titulo,
+  .historia__capa,
+  .historia__titulo--visible,
+  .historia__capa--activa {
+    transform: none;
+  }
+}

@@ -1,0 +1,110 @@
+<section
+  #seccion
+  id="productos"
+  class="productos"
+  [class.productos--visible]="visible()"
+  aria-labelledby="productos-titulo"
+>
+  <div class="container">
+    <header class="productos__cabecera">
+      <p class="productos__antetitulo">Catálogo</p>
+      <h2 id="productos-titulo" class="productos__titulo">Nuestros colchones</h2>
+    </header>
+
+    <div class="productos__cuerpo">
+      <div class="productos__escenario">
+        <app-visor-producto
+          class="productos__visor"
+          [modelo]="modelo()"
+          [sentido]="sentido()"
+          [anchoCm]="medida().ancho"
+          [descripcion]="descripcion3d()"
+        />
+
+        <ul class="productos__selector" aria-label="Elige un modelo">
+          @for (p of productos; track p.id; let i = $index) {
+            <li class="productos__opcion-item">
+              <button
+                type="button"
+                class="productos__opcion"
+                [class.productos__opcion--activa]="indice() === i"
+                [attr.aria-pressed]="indice() === i"
+                (click)="elegir(i)"
+              >
+                <img
+                  class="productos__miniatura"
+                  [src]="'imagenes/productos/' + p.id + '-miniatura.webp'"
+                  [alt]="p.alt"
+                  width="360"
+                  height="173"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="productos__opcion-nombre">{{ p.nombre }}</span>
+                <span class="productos__opcion-precio">Desde {{ desde(p) }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- La ficha se vuelve a crear al cambiar de modelo: sus partes entran escalonadas. -->
+      <div class="productos__ficha-marco" aria-live="polite">
+        @for (p of [producto()]; track p.id) {
+          <article class="ficha-producto">
+            <p class="ficha-producto__firmeza ficha-producto__paso">
+              <span class="ficha-producto__punto" aria-hidden="true"></span>
+              Firmeza {{ p.firmeza }} · {{ p.alto }} cm de alto
+            </p>
+            <h3 class="ficha-producto__nombre ficha-producto__paso">{{ p.nombre }}</h3>
+            <p class="ficha-producto__lema ficha-producto__paso">{{ p.lema }}</p>
+
+            <div class="ficha-producto__precio-bloque ficha-producto__paso">
+              <p class="ficha-producto__precio-marco">
+                @for (valor of [medida().precio]; track valor) {
+                  <span class="ficha-producto__precio">{{ precio(valor) }}</span>
+                }
+              </p>
+              <p class="ficha-producto__medida-actual">
+                {{ medida().nombre }} · {{ medida().ancho }} x {{ medida().largo }} cm
+              </p>
+            </div>
+
+            <fieldset class="ficha-producto__medidas ficha-producto__paso">
+              <legend class="visually-hidden">Medida</legend>
+              @for (m of p.medidas; track m.nombre) {
+                <button
+                  type="button"
+                  class="ficha-producto__medida"
+                  [class.ficha-producto__medida--activa]="medida().nombre === m.nombre"
+                  [attr.aria-pressed]="medida().nombre === m.nombre"
+                  (click)="nombreMedida.set(m.nombre)"
+                >
+                  {{ m.nombre }}
+                </button>
+              }
+            </fieldset>
+
+            <p class="ficha-producto__descripcion ficha-producto__paso">{{ p.descripcion }}</p>
+
+            <ul class="ficha-producto__materiales ficha-producto__paso">
+              @for (material of p.materiales; track material) {
+                <li>{{ material }}</li>
+              }
+              <li>Garantía de {{ p.garantia }}</li>
+            </ul>
+
+            <a
+              class="btn btn-primary btn-lg ficha-producto__cotizar ficha-producto__paso"
+              [href]="enlaceCotizar()"
+              [attr.target]="abreWhatsApp ? '_blank' : null"
+              [attr.rel]="abreWhatsApp ? 'noopener' : null"
+            >
+              Cotizar por WhatsApp
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

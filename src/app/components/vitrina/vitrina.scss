@@ -1,0 +1,94 @@
+@use "../../estilos/pajaros";
+
+@include pajaros.acentos("ficha");
+
+.vitrina {
+  padding-block: clamp(4rem, 9vw, 8rem);
+  border-top: 1px solid var(--linea);
+  background: var(--noche);
+}
+
+.ficha__firmeza,
+.ficha__subtitulo {
+  margin-bottom: 1rem;
+  font-family: var(--bs-body-font-family);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--bruma);
+}
+
+// Al cambiar de modelo la ficha entra con un fundido corto, a la par del colchón 3D.
+.ficha {
+  transition:
+    opacity var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.ficha__nombre {
+  margin-bottom: 1rem;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  color: var(--luna);
+
+  // Raya corta con el color del pájaro bajo el nombre del modelo.
+  &::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin-top: 1rem;
+    border-radius: 2px;
+    background: var(--acento);
+  }
+}
+
+.ficha__resumen {
+  max-width: 34rem;
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+}
+
+.ficha__capas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linea);
+}
+
+.ficha__capa {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) 1fr;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--linea);
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ficha__capa-nombre {
+  font-weight: 600;
+}
+
+.ficha__capa-descripcion {
+  color: var(--bruma);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  // Sin desplazamiento: solo el fundido de opacidad.
+  .ficha {
+    transition: opacity var(--dur-ui) ease;
+
+    @starting-style {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}

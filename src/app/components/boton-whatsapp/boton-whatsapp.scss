@@ -1,0 +1,89 @@
+// Flota abajo a la derecha sobre toda la página, por encima del contenido y del 3D.
+.boton-whatsapp {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: calc(clamp(1rem, 3vw, 2rem) + env(safe-area-inset-bottom));
+  z-index: 1030;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 3.75rem;
+  padding: 0 1.4rem 0 1.1rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  background: #25d366;
+  // Mismo acabado "gelatina" de los botones dorados, en el verde de WhatsApp.
+  box-shadow:
+    inset 0 10px 10px #7ee8a6,
+    0 8px 20px rgb(5 5 5 / 0.35),
+    inset 0 -10px 10px #128c4a;
+  transition: transform var(--dur-press, 120ms) var(--ease-out, ease-out);
+
+  &:hover {
+    color: #fff;
+    animation: gelatina 0.9s both;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--oro-claro);
+    outline-offset: 4px;
+  }
+
+  // Un pulso suave cada pocos segundos para que se note sin molestar.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
+    animation: pulso-whatsapp 3s ease-out infinite;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &::after {
+      animation: none;
+    }
+  }
+
+  // En celular solo el ícono, redondo.
+  @media (max-width: 575.98px) {
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+.boton-whatsapp__icono {
+  width: 1.9rem;
+  height: 1.9rem;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
+}
+
+.boton-whatsapp__texto {
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.25);
+
+  @media (max-width: 575.98px) {
+    display: none;
+  }
+}
+
+@keyframes pulso-whatsapp {
+  0% {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px rgb(37 211 102 / 0);
+  }
+}

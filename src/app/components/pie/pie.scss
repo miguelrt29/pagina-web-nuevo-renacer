@@ -1,0 +1,29 @@
+.pie {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--linea);
+  background: var(--medianoche);
+}
+
+.pie__contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.pie__lema {
+  margin: 0;
+  font-family: "Gloock", Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--oro-claro);
+}
+
+.pie__legal {
+  margin: 0 0 0 auto;
+  font-size: 0.9375rem;
+  color: var(--bruma);
+
+  @media (max-width: 575.98px) {
+    margin-left: 0;
+  }
+}

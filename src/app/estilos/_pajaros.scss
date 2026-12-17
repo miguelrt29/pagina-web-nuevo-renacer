@@ -1,0 +1,17 @@
+// Color del plumaje de cada pájaro; es el acento de su modelo de colchón.
+// La clave coincide con el `id` del colchón en `src/app/data/colchones.data.ts`.
+$pajaros: (
+  pechirrojo: #c8372d,
+  barranquero: #1f8a8a,
+  colibri: #2e9e6a,
+  toche: #e8a317,
+);
+
+/// Genera `.<prefijo>--<id> { --acento: <color> }` para cada pájaro.
+@mixin acentos($prefijo) {
+  @each $id, $color in $pajaros {
+    .#{$prefijo}--#{$id} {
+      --acento: #{$color};
+    }
+  }
+}

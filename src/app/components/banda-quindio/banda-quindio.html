@@ -1,0 +1,24 @@
+<section #seccion class="banda" aria-labelledby="banda-titulo">
+  <!-- Capa del parallax: la foto se desplaza más lento que el texto. -->
+  <div #fondo class="banda__fondo" data-profundidad="0.25">
+    <img
+      class="banda__foto"
+      src="imagenes/paisaje/quindio-amanecer-1545.webp"
+      srcset="
+        imagenes/paisaje/quindio-amanecer-960.webp   960w,
+        imagenes/paisaje/quindio-amanecer-1545.webp 1545w
+      "
+      sizes="100vw"
+      width="1545"
+      height="640"
+      alt="Amanecer en el Quindío: palmas de cera, cafetales en las lomas y niebla entre las montañas."
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="banda__velo" aria-hidden="true"></div>
+
+  <div class="container banda__contenido">
+    <h2 id="banda-titulo" class="banda__titulo">Despierta como amanece en el Quindío.</h2>
+  </div>
+</section>

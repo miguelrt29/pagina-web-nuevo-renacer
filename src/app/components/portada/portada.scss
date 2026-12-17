@@ -1,0 +1,136 @@
+.portada {
+  position: relative;
+  min-height: max(100svh, 36rem);
+  overflow: hidden;
+  background: var(--noche);
+}
+
+// Capa del parallax: la mueve Parallax (three/parallax.ts) escribiendo solo `transform`.
+.portada__fondo {
+  position: absolute;
+  inset: 0;
+}
+
+// Entrada de la página: la escena se asienta con un leve acercamiento al cargar.
+.portada__marco {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 1400ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+// Imagen fija y video, uno encima del otro, con el mismo encuadre.
+.portada__medio {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  // El pájaro queda siempre a la vista, también en celular (pantalla vertical): está un poco a la
+  // derecha del centro y su cabeza cerca del tercio superior.
+  object-position: 56% 50%;
+}
+
+// El video aparece cuando ya se está reproduciendo; su primer cuadro es igual a la imagen.
+.portada__video {
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.portada__video--visible {
+  opacity: 1;
+}
+
+// Velo azul noche arriba a la izquierda (donde va el texto) y fundido a la sección siguiente.
+.portada__velo {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(8 17 48 / 0.72) 0%, rgb(8 17 48 / 0.35) 38%, transparent 58%),
+    radial-gradient(ellipse 70% 60% at 0% 20%, rgb(8 17 48 / 0.55), transparent 70%),
+    linear-gradient(0deg, var(--noche) 0%, transparent 9%);
+  pointer-events: none;
+}
+
+.portada__contenido {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(7rem, 16vh, 10rem);
+}
+
+.portada__titulo {
+  max-width: 11ch;
+  margin-bottom: 1.25rem;
+  font-size: clamp(3.25rem, 8vw, 7.5rem);
+  line-height: 0.92;
+  color: var(--luna);
+  text-shadow: 0 2px 24px rgb(8 17 48 / 0.45);
+}
+
+.portada__entrada {
+  max-width: 30rem;
+  margin-bottom: 2rem;
+  font-size: 1.1875rem;
+  color: var(--luna);
+  text-shadow: 0 1px 12px rgb(8 17 48 / 0.6);
+}
+
+// Título, texto y botón entran escalonados, sobre la foto que ya se está asentando.
+.portada__titulo,
+.portada__entrada,
+.portada__accion {
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.portada__titulo {
+  transition-delay: 150ms;
+}
+
+.portada__entrada {
+  transition-delay: 230ms;
+}
+
+.portada__accion {
+  transition-delay: 290ms;
+}
+
+@media (max-width: 767.98px) {
+  .portada__entrada {
+    font-size: 1.0625rem;
+  }
+
+  // En pantalla vertical el video se ve a todo lo alto y la cabeza del pájaro quedaba detrás del
+  // texto: el video empieza más abajo y su borde de arriba se funde con el azul noche.
+  .portada__marco {
+    top: 36%;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada__marco,
+  .portada__titulo,
+  .portada__entrada,
+  .portada__accion {
+    transition-property: opacity;
+
+    @starting-style {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,274 @@
+// Cuatro pájaros colombianos posados sobre la línea dorada del encabezado.
+.posados {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.375rem;
+}
+
+.posado {
+  // Colores de cada especie (ver modificadores abajo).
+  --plumaje: #4a3b33;
+  --pecho: #c8372d;
+  --cabeza: #c8372d;
+  --cola: #3a2e28;
+  --pico: #2a2220;
+
+  width: 2.125rem;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    opacity var(--dur-ui) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.posado__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.posado--pechirrojo {
+  width: 1.875rem;
+}
+
+.posado--barranquero {
+  --plumaje: #2f8f73;
+  --pecho: #5aa47e;
+  --cabeza: #2e8f7f;
+  --cola: #23705e;
+  --pico: #1b1f2a;
+  width: 2.375rem;
+}
+
+.posado--colibri {
+  --plumaje: #2e9e6a;
+  --pecho: #8fd3b0;
+  --cabeza: #2e9e6a;
+  --cola: #1d5e42;
+  --pico: #151a26;
+  width: 1.625rem;
+}
+
+.posado--toche {
+  --plumaje: #151515;
+  --pecho: #e8a317;
+  --cabeza: #e8a317;
+  --cola: #151515;
+  --pico: #2a2a2a;
+}
+
+// Piezas del cuerpo. Las que se animan giran alrededor de su articulación (unidades del viewBox).
+.posado__cuerpo {
+  fill: var(--plumaje);
+}
+
+.posado--toche .posado__cuerpo {
+  fill: var(--pecho);
+}
+
+.posado__pecho {
+  fill: var(--pecho);
+}
+
+.posado__craneo {
+  fill: var(--cabeza);
+}
+
+.posado__ojo {
+  fill: #0b0f1c;
+}
+
+.posado__ojo--claro {
+  fill: #f2d488;
+}
+
+.posado__pico {
+  fill: var(--pico);
+}
+
+.posado__pata {
+  stroke: #2a211b;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.posado__corona {
+  fill: #4fb6c9;
+}
+
+.posado__antifaz,
+.posado__babero {
+  fill: #111;
+}
+
+.posado__franja {
+  fill: none;
+  stroke: #f6f1e3;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.posado__cola {
+  fill: var(--cola);
+  transform-box: view-box;
+  transform-origin: 34px 29px;
+  transition: transform 180ms var(--ease-out);
+}
+
+.posado__cola-vara {
+  stroke: var(--cola);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.posado__cola-raqueta {
+  fill: #1b2a3a;
+}
+
+.posado__ala {
+  fill: var(--plumaje);
+  filter: brightness(0.82);
+  transform-box: view-box;
+  transform-origin: 26px 26px;
+  transition: transform 180ms var(--ease-out);
+}
+
+.posado__cabeza {
+  transform-box: view-box;
+  transform-origin: 22px 25px;
+  transition: transform 180ms var(--ease-out);
+}
+
+// Reacciones al pasar el cursor: cortas y sutiles, porque el encabezado se ve todo el tiempo.
+@media (hover: hover) and (pointer: fine) {
+  .posado[data-estado="posado"]:hover {
+    .posado__cabeza {
+      transform: rotate(-16deg);
+    }
+  }
+
+  .posado--pechirrojo[data-estado="posado"]:hover {
+    transform: translateY(-3px);
+  }
+
+  // El barranquero mueve la cola como un péndulo, despacio.
+  .posado--barranquero[data-estado="posado"]:hover .posado__cola {
+    animation: pendulo 900ms var(--ease-in-out) infinite alternate;
+  }
+
+  .posado--colibri[data-estado="posado"]:hover .posado__ala {
+    animation: aleteo 90ms linear infinite alternate;
+  }
+
+  .posado--toche[data-estado="posado"]:hover {
+    transform: scale(1.06);
+  }
+}
+
+// Al tocarlo sale volando, se queda fuera unos segundos y regresa.
+.posado[data-estado="volando"] {
+  pointer-events: none;
+  animation: volar 600ms var(--ease-out) forwards;
+
+  .posado__ala {
+    animation: aleteo 90ms linear infinite alternate;
+  }
+}
+
+.posado[data-estado="oculto"] {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.posado[data-estado="regresando"] {
+  pointer-events: none;
+  animation: regresar 500ms var(--ease-out) both;
+
+  .posado__ala {
+    animation: aleteo 90ms linear infinite alternate;
+  }
+}
+
+@keyframes pendulo {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes aleteo {
+  from {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(-38deg);
+  }
+}
+
+@keyframes volar {
+  to {
+    transform: translate(-140px, -90px) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes regresar {
+  from {
+    transform: translate(90px, -70px) rotate(8deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+// Movimiento reducido: sin vuelos ni saltos; solo un leve cambio de opacidad.
+@media (prefers-reduced-motion: reduce) {
+  .posado,
+  .posado__cabeza,
+  .posado__ala,
+  .posado__cola {
+    transition: opacity var(--dur-ui) ease;
+  }
+
+  .posado[data-estado="volando"] {
+    animation: desvanecer 200ms ease forwards;
+  }
+
+  .posado[data-estado="regresando"] {
+    animation: aparecer 300ms ease both;
+  }
+
+  .posado[data-estado] .posado__ala,
+  .posado[data-estado] .posado__cola {
+    animation: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .posado[data-estado="posado"]:hover,
+    .posado[data-estado="posado"]:hover .posado__cabeza {
+      transform: none;
+    }
+
+    .posado[data-estado="posado"]:hover {
+      opacity: 0.75;
+    }
+  }
+}
+
+@keyframes desvanecer {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}

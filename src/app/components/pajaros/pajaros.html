@@ -1,0 +1,44 @@
+<section id="pajaros" class="pajaros" aria-labelledby="pajaros-titulo">
+  <div class="container">
+    <h2 id="pajaros-titulo" class="pajaros__titulo">
+      Cada colchón lleva el nombre de un pájaro colombiano
+    </h2>
+    <p class="pajaros__entrada">
+      Los escuchamos al amanecer, cuando termina una buena noche de sueño.
+    </p>
+
+    <ul class="pajaros__lista" role="list">
+      @for (colchon of colchones; track colchon.id) {
+        <li class="pajaro pajaro--{{ colchon.id }}">
+          <img
+            class="pajaro__foto"
+            [src]="'imagenes/pajaros/' + colchon.id + '-' + colchon.pajaro.foto.ancho + '.webp'"
+            [attr.srcset]="
+              'imagenes/pajaros/' +
+              colchon.id +
+              '-480.webp 480w, ' +
+              'imagenes/pajaros/' +
+              colchon.id +
+              '-' +
+              colchon.pajaro.foto.ancho +
+              '.webp ' +
+              colchon.pajaro.foto.ancho +
+              'w'
+            "
+            sizes="(max-width: 767.98px) 240px, 440px"
+            [width]="colchon.pajaro.foto.ancho"
+            [height]="colchon.pajaro.foto.alto"
+            [alt]="colchon.pajaro.foto.alt"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="pajaro__textos">
+            <h3 class="pajaro__nombre">{{ colchon.pajaro.nombre }}</h3>
+            <p class="pajaro__nota">{{ colchon.pajaro.nota }}</p>
+          </div>
+          <p class="pajaro__modelo">Colchón {{ colchon.firmeza.toLowerCase() }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

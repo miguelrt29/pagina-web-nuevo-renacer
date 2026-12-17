@@ -1,0 +1,31 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo__marca {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+}
+
+.logo__circulo {
+  fill: var(--medianoche);
+  stroke: var(--oro);
+  stroke-width: 1.5;
+}
+
+.logo__oro {
+  fill: var(--oro);
+}
+
+// El nombre de la marca va en mayúsculas porque así es el logo.
+.logo__texto {
+  font-family: "Gloock", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--oro);
+}

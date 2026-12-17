@@ -1,0 +1,38 @@
+<section #seccion id="inicio" class="portada" aria-labelledby="portada-titulo">
+  <!-- Capa del parallax: se desplaza más lento que el contenido. -->
+  <div #capaFondo class="portada__fondo" data-profundidad="0.3">
+    <div class="portada__marco">
+      <img
+        class="portada__medio"
+        [src]="imagen()"
+        [width]="video.ancho"
+        [height]="video.alto"
+        [alt]="video.alt"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <!-- Se reproduce una vez, en silencio, y se queda en el último cuadro con el pájaro posado. -->
+      <video
+        #reproductor
+        class="portada__medio portada__video"
+        [class.portada__video--visible]="reproduciendo()"
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+        aria-hidden="true"
+        tabindex="-1"
+        (playing)="alReproducir()"
+      ></video>
+    </div>
+  </div>
+  <div class="portada__velo" aria-hidden="true"></div>
+
+  <div class="container portada__contenido">
+    <h1 id="portada-titulo" class="portada__titulo">Disfruta tus Sueños</h1>
+    <p class="portada__entrada">
+      Colchones para dormir bien y despertar como amanece el Quindío: despacio, entre la niebla y
+      con el canto de los pájaros.
+    </p>
+    <a class="btn btn-primary btn-lg portada__accion" href="#colchones">Ver un colchón por dentro</a>
+  </div>
+</section>

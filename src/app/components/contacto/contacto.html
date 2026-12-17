@@ -1,0 +1,17 @@
+<section id="contacto" class="contacto" aria-labelledby="contacto-titulo">
+  <div class="container contacto__contenido">
+    <h2 id="contacto-titulo" class="contacto__titulo">Cotiza tu colchón</h2>
+    <p class="contacto__texto">
+      Escríbenos por WhatsApp con el modelo que te gustó y te respondemos con el precio y la entrega.
+    </p>
+
+    @if (hayWhatsApp) {
+      <a class="btn btn-primary btn-lg" [href]="enlace" target="_blank" rel="noopener">
+        Escribir por WhatsApp
+      </a>
+    } @else {
+      <!-- PENDIENTE: configurar WHATSAPP_NUMERO en src/app/data/contacto.ts -->
+      <p class="contacto__pendiente">Número de WhatsApp por configurar.</p>
+    }
+  </div>
+</section>

@@ -1,0 +1,35 @@
+<section id="ficha" class="vitrina" aria-label="Ficha del modelo elegido">
+  <div class="container" aria-live="polite">
+    @for (colchon of fichaActual(); track colchon.id) {
+      <article class="ficha ficha--{{ colchon.id }}">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-5">
+            <p class="ficha__firmeza">Firmeza: {{ colchon.firmeza }}</p>
+            <h2 class="ficha__nombre">{{ colchon.nombre }}</h2>
+            <p class="ficha__resumen">{{ colchon.resumen }}</p>
+            <a
+              class="btn btn-primary btn-lg"
+              [href]="enlaceCotizar()"
+              [attr.target]="abreWhatsApp ? '_blank' : null"
+              [attr.rel]="abreWhatsApp ? 'noopener' : null"
+            >
+              Cotizar el {{ colchon.nombre }} por WhatsApp
+            </a>
+          </div>
+
+          <div class="col-lg-7">
+            <h3 class="ficha__subtitulo">Capas, de arriba hacia abajo</h3>
+            <ol class="ficha__capas">
+              @for (capa of colchon.capas; track capa.tipo) {
+                <li class="ficha__capa">
+                  <span class="ficha__capa-nombre">{{ capa.nombre }}</span>
+                  <span class="ficha__capa-descripcion">{{ capa.descripcion }}</span>
+                </li>
+              }
+            </ol>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

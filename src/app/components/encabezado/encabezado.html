@@ -1,0 +1,41 @@
+<header class="encabezado" [class.encabezado--solido]="solido()">
+  <div class="container">
+    <!-- Píldora de vidrio: su borde superior dorado es la rama; sobre cada botón se posa un pájaro. -->
+    <div class="encabezado__pildora">
+      <a class="encabezado__marca" href="#inicio" aria-label="Nuevo Renacer, ir al inicio">
+        <app-logo />
+      </a>
+
+      <nav class="encabezado__nav" aria-label="Principal">
+        <ul class="encabezado__enlaces">
+          @for (enlace of enlaces; track enlace.id) {
+            <li class="encabezado__percha">
+              @if (enlace.pajaro) {
+                <app-pajaros-posados class="encabezado__pajaro" [solo]="enlace.pajaro" />
+              }
+              <a
+                [href]="'#' + enlace.id"
+                [class.encabezado__enlace--activo]="activa() === enlace.id"
+                [attr.aria-current]="activa() === enlace.id ? 'location' : null"
+              >
+                {{ enlace.texto }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="encabezado__percha encabezado__percha--cotizar">
+        <app-pajaros-posados class="encabezado__pajaro" solo="toche" />
+        <a
+          class="btn btn-primary encabezado__cotizar"
+          [href]="enlaceCotizar"
+          [attr.target]="abreWhatsApp ? '_blank' : null"
+          [attr.rel]="abreWhatsApp ? 'noopener' : null"
+        >
+          Cotizar
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

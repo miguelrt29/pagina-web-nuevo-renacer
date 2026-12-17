@@ -1,0 +1,48 @@
+<div
+  #escenario
+  class="visor__escenario"
+  [class.visor__escenario--tactil]="modo() === 'hover' && !puedeHover"
+  [class.visor__escenario--scroll]="modo() === 'scroll'"
+  (pointerenter)="alEntrar($event)"
+  (pointerleave)="alSalir($event)"
+  (click)="alTocar()"
+>
+  <canvas #lienzo class="visor__lienzo" role="img" [attr.aria-label]="descripcion()"></canvas>
+
+  @if (modo() === 'hover') {
+    <ol class="visor__etiquetas" aria-hidden="true">
+      @for (capa of capas(); track capa.tipo) {
+        <li #etiqueta class="visor__etiqueta">
+          <span class="visor__etiqueta-texto">{{ capa.nombre }}</span>
+        </li>
+      }
+    </ol>
+  }
+
+  @if (estado() === 'sin-webgl') {
+    <p class="visor__aviso">
+      Tu navegador no puede mostrar el colchón en 3D. Las capas están descritas en la ficha.
+    </p>
+  }
+</div>
+
+@if (modo() === 'hover') {
+  <div class="visor__controles">
+    <p class="visor__pista">
+      @if (puedeHover) {
+        Pasa el cursor sobre el colchón para ver sus capas.
+      } @else {
+        Toca el colchón para ver sus capas.
+      }
+    </p>
+    <button
+      type="button"
+      class="btn btn-outline-light btn-sm"
+      [attr.aria-pressed]="abierto()"
+      [disabled]="estado() !== 'listo'"
+      (click)="alternar()"
+    >
+      {{ abierto() ? 'Cerrar' : 'Ver por dentro' }}
+    </button>
+  </div>
+}
